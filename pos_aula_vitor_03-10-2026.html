@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Vitor — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Congratulating, sympathizing e checking understanding</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Vitor &nbsp;•&nbsp;
+            <strong>Data:</strong> 03/10/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Warm-up com intensifiers, linguagem funcional para parabenizar e demonstrar empatia, uso de <em>mean</em> para checar entendimento e revisão de prefixos e vocabulário.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Começamos a aula com um <strong>warm-up</strong> sobre <strong>really</strong>, <strong>quite</strong> e <strong>kind of</strong>, observando como essas palavras ajudam a intensificar ou suavizar uma ideia em inglês. A ideia foi perceber nuances como <em>really good</em>, <em>quite difficult</em> e <em>kind of tired</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, trabalhamos linguagem funcional para <strong>congratulate</strong> alguém e para <strong>sympathize</strong> com alguém. Vimos expressões usadas para reagir a boas notícias, como <em>Congratulations!</em>, <em>You did a really good job!</em> e <em>That’s great news!</em>, e também frases para reagir a notícias ruins, como <em>I’m so sorry, Ana.</em>, <em>That’s terrible!</em>, <em>Never mind.</em> e <em>Don’t worry about it. It’s not the end of the world.</em>
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Na sequência, estudamos como checar entendimento ou corrigir um equívoco usando <strong>mean</strong>. Vimos perguntas como <em>You mean...?</em> e <em>Do you mean...?</em>, além de respostas como <em>So, you mean...</em>, <em>I thought you said...</em> e <em>I meant...</em>. O foco foi aprender a confirmar o que a outra pessoa quis dizer sem interromper a conversa de forma brusca.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Também falamos sobre o prefixo <strong>mis-</strong>, que normalmente transmite a ideia de erro, engano ou uso incorreto. Trabalhamos exemplos como <em>misunderstand</em>, <em>misjudge</em> e <em>mispronounce</em>, e ampliamos esse grupo com outras palavras da mesma lógica.
+            </p>
+            <p style="margin:0;">
+              No vocabulário extra da aula, registramos <strong>kitten</strong> (filhote de gato), <strong>climb</strong> (escalar) e a ideia de <strong>step-</strong> em palavras de família, como <em>stepmother</em> e <em>stepfather</em>. Também vimos que <em>step-</em> é usado para relações familiares por casamento, e não por parentesco biológico direto.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Congratulate</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) parabenizar alguém</em><br>
+                <small>I want to congratulate you on your new job.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Sympathize</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) demonstrar empatia / solidariedade</em><br>
+                <small>It is important to sympathize with a friend who is sad.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Linguagem funcional: boas e más notícias</h3>
+            <ul>
+              <li><strong>congratulations</strong> – parabéns</li>
+              <li><strong>great job</strong> – ótimo trabalho</li>
+              <li><strong>you did really well</strong> – você foi muito bem</li>
+              <li><strong>that’s great news</strong> – isso é uma ótima notícia</li>
+              <li><strong>I’m so sorry</strong> – eu sinto muito</li>
+              <li><strong>that’s terrible</strong> – isso é terrível</li>
+              <li><strong>never mind</strong> – deixa pra lá / não tem problema</li>
+              <li><strong>don’t worry about it</strong> – não se preocupe com isso</li>
+              <li><strong>it’s not the end of the world</strong> – não é o fim do mundo</li>
+            </ul>
+
+            <h3>Checking your understanding com <span style="font-family:monospace;">mean</span></h3>
+            <p style="margin:0 0 8px 0;">
+              Usamos <strong>mean</strong> para confirmar o sentido do que foi dito ou corrigir um mal-entendido. Exemplos:
+              <em>You mean...?</em>, <em>Do you mean...?</em>, <em>So, you mean...</em>, <em>I thought you said...</em> e <em>I meant...</em>
+            </p>
+
+            <h3>Prefixo <span style="font-family:monospace;">mis-</span></h3>
+            <p style="margin:0 0 4px 0;color:var(--muted);font-size:0.9rem;">
+              O prefixo <strong>mis-</strong> geralmente indica erro, má interpretação ou uso incorreto.
+            </p>
+            <ul>
+              <li><strong>misunderstand</strong> – entender errado</li>
+              <li><strong>misjudge</strong> – julgar errado</li>
+              <li><strong>mispronounce</strong> – pronunciar errado</li>
+              <li><strong>misspell</strong> – soletrar / escrever errado</li>
+              <li><strong>misplace</strong> – colocar no lugar errado / perder momentaneamente</li>
+            </ul>
+
+            <h3>Vocabulário extra</h3>
+            <ul>
+              <li><strong>really</strong> – realmente / muito</li>
+              <li><strong>quite</strong> – bastante / razoavelmente</li>
+              <li><strong>kind of</strong> – meio / mais ou menos</li>
+              <li><strong>kitten</strong> – filhote de gato</li>
+              <li><strong>climb</strong> – escalar / subir</li>
+            </ul>
+
+            <h3>Família com <span style="font-family:monospace;">step-</span></h3>
+            <p style="margin:0 0 4px 0;color:var(--muted);font-size:0.9rem;">
+              <strong>step-</strong> aparece em relações familiares formadas por casamento ou nova união familiar.
+            </p>
+            <ul>
+              <li><strong>stepmother</strong> – madrasta</li>
+              <li><strong>stepfather</strong> – padrasto</li>
+              <li><strong>stepsister</strong> – meia-irmã / irmã postiça</li>
+              <li><strong>stepbrother</strong> – meio-irmão / irmão postiço</li>
+              <li><strong>stepdaughter</strong> – enteada</li>
+              <li><strong>stepson</strong> – enteado</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>Congratulations!</li>
+              <li>Great job!</li>
+              <li>You did really well!</li>
+              <li>That’s great news!</li>
+              <li>I’m so sorry, Ana.</li>
+              <li>That’s terrible! Talk about bad luck.</li>
+              <li>Never mind.</li>
+              <li>Don’t worry about it. It’s not the end of the world.</li>
+              <li>You mean “passed”, not “failed”?</li>
+              <li>Do you mean you failed the test?</li>
+              <li>So, you mean you passed your driver’s test?</li>
+              <li>I thought you said “failed”.</li>
+              <li>I meant “passed”, not “failed”.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Congratulate × sympathize:</strong> reforçamos a diferença entre reagir a uma <em>boa notícia</em> e reagir a uma <em>má notícia</em>. Ex.: <em>Congratulations!</em> para sucesso, mas <em>I’m so sorry.</em> para situações ruins.</li>
+              <li><strong>Mean para checar entendimento:</strong> em vez de corrigir de forma seca, usamos estruturas mais naturais como <em>Do you mean...?</em> ou <em>You mean...?</em></li>
+              <li><strong>I meant...</strong> foi trabalhado como forma de se corrigir depois de perceber um equívoco.</li>
+              <li><strong>Prefixo mis-:</strong> reforço de que ele não significa “não”, mas sim “de forma errada”. Ex.: <em>misunderstand</em> = entender errado, não apenas “não entender”.</li>
+              <li><strong>Step-:</strong> revisão de que <em>stepmother</em> e <em>stepfather</em> indicam relações familiares por casamento, e não pai ou mãe biológicos.</li>
+              <li><strong>Warm-up com intensifiers:</strong> retomamos que <em>really</em>, <em>quite</em> e <em>kind of</em> mudam a força da ideia, então o contexto importa bastante.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Aula presencial (sem transcrição)</a>
+            <a
+              class="media-btn"
+              href="#"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Aula presencial (sem gravação)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">58%</span></td>
+                <td class="talk-time">~35 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Vitor</span></td>
+                <td><span class="talk-percent">42%</span></td>
+                <td class="talk-time">~25 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;"></p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
